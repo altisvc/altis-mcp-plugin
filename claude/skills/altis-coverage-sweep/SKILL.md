@@ -1,49 +1,74 @@
 ---
 name: altis-coverage-sweep
-description: Use when the user wants you to go through their email, calendar, meeting notes or messages and find what Altis has published on the companies, sectors and topics they are working on, either once (a lookback) or as a recurring check on new mail and meetings.
+description: Use only when the user explicitly asks to check their own email, calendar, meeting notes, messages or documents (or one specific email, meeting, thread or document) for companies, sectors and topics Altis has published on, once or as a recurring check. Shows the names it found and waits for approval before looking any up in Altis. Not for requests that only mention a company, or for general help with email or meetings.
 ---
 
-# Sweeping the user's work for Altis coverage
+# Checking the user's work for Altis coverage
 
-Matches what the user is actually working on (from their connected email, calendar, meeting notes
-and messages) against Altis research, and says "Altis has something on this" where it does.
-Needs those integrations connected; if none are, say so and ask the user to list the companies
-and topics instead.
+Finds the companies, sectors and topics in the places the user chooses, shows them the list, and
+looks up in Altis only the names they approve. Run it only when the user asks for this check.
+
+It reads only through connections the user already has. If the source they want is not connected,
+say so and ask them to list the companies and topics instead.
 
 ## Before you start, ask
 
-1. **How far back to look:** 7 days, 30 days, 90 days, or skip the lookback.
-2. **Whether to keep checking:** a recurring check on new mail and meetings, and how often
-   (hourly, every 6 hours, daily or weekly), or just this once.
+Skip anything the user has already told you.
 
-## Step 1: the lookback (unless the user chose skip)
+1. **Where to look:** email, calendar, meeting notes, messages or documents, or one specific item.
+   Read only what they choose.
+2. **How far back:** 7 days, 30 days or 90 days. Not needed for one specific item.
+3. **Once, or a recurring check:** if recurring, how often (hourly, every 6 hours, daily or weekly).
+   Default: once.
 
-1. Go through email (received **and** sent), calendar events and meeting notes in the window.
-2. Pull out the specific **companies, sectors and topics the user is working on**. Leave out:
-   newsletters they only received, their own company, generic tools (Zoom, Slack, Google…),
-   and people's names.
-3. Check each against Altis:
-   - a company → `lookup_company`, then `get_company` for its coverage level and pieces;
-   - a sector or theme → `lookup_sector` / `search`;
-   - a topic that is neither → `semantic_search`.
-4. Report, grouped by where it came up:
-   - **Altis has something on this:** the company or topic, where it came up (the email subject or
-     meeting title and date), its coverage level (what Altis has published on it), and the best piece with its altis.vc link (the
-     report if there is one, else the newest landscape, pulse or signal).
-   - **Checked, no Altis coverage:** a plain list, so the user sees the sweep was thorough.
+## Step 1: find the names
+
+Go through the chosen sources and list the specific **companies, sectors and topics the user is
+working on**. Leave out newsletters they only received, their own company, generic tools (Zoom,
+Slack, Google…) and people's names. Do not call any Altis tool in this step.
+
+## Step 2: get approval
+
+**Before calling any Altis tool**, show the user the companies, sectors and topics you found. Tell
+them that the names they approve will be sent to Altis and recorded with their Altis account. Let
+them remove any, and wait for a clear yes. If they do not approve, stop.
+
+## Step 3: look up the approved names
+
+Send Altis **only the approved names**: never email or message text, people's names, meeting
+details, or where a name came up. This covers every Altis tool, including `report_feedback`.
+
+- a company → `lookup_company`, then `get_company` for its coverage level and pieces;
+- a sector or theme → `lookup_sector` / `search`;
+- a topic that is neither → `semantic_search`, with the approved topic as the question.
+
+Then report to the user:
+
+- **Altis has something on this:** the company or topic, where it came up (the email subject or
+  meeting title and date), its coverage level (what Altis has published on it), and the best piece
+  with its altis.vc link (the report if there is one, else the newest landscape, pulse or signal).
+- **Checked, no Altis coverage:** a plain list.
 
 Do not quote the user's private email in the report beyond the subject or meeting title needed to
 say where something came up.
 
-## Step 2: the recurring check (if the user asked for one)
+## The recurring check (only if the user asked for one)
 
-Schedule a job on the chosen cadence that repeats Step 1 on anything **new since the last run**.
-It messages the user **only when there is a match**, and never flags the same company or topic
-twice within 30 days unless Altis has published something new on it since (check `list_latest`
-with `company` and `since`).
+Schedule a job on the chosen cadence, over the chosen sources only. Keep the list of approved names,
+and the names the user removed, with the job. Each run:
+
+1. Repeat Step 1 on anything **new since the last run**.
+2. **Names already approved:** look them up as in Step 3. Message the user only when there is a
+   match, and do not report the same one twice within 30 days unless Altis has published something
+   new on it since (check `list_latest` with `since`, and `company` or `sector`).
+3. **New names:** do not look them up. Send the user the list and ask, as in Step 2; look up only
+   what they approve. Do not ask again about a name they removed or have not answered on.
+
+If the job cannot keep those lists between runs, ask for approval on every run. Tell the user they
+can stop the check, or change the approved names, at any time.
 
 To follow everything Altis publishes, not only what matches the user's work, use the altis-follow
-skill as well.
+skill instead.
 
 ## Always
 

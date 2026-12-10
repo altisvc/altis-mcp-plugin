@@ -3,6 +3,14 @@
 What changed for people using the Altis plugin in Claude or ChatGPT. Each version is a
 [release](https://github.com/altisvc/altis-mcp-plugin/releases) with both packages attached.
 
+## 0.1.10 — 2026-12-10
+
+- **altis-coverage-sweep** now shows you the companies, sectors and topics it found and looks up only the
+  ones you approve. It runs only when you ask, reads only the sources you choose, and can check a single
+  email, meeting or document. A recurring check asks before looking up a new name.
+- **altis-flag** is removed: the plugin no longer checks Altis on its own while you work on something else.
+- The Claude README says what Altis receives, and has a troubleshooting section.
+
 ## 0.1.8 — 2026-11-12
 
 The skills describe a company's coverage by what Altis has published on it ("Altis has a Company

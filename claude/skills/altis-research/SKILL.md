@@ -5,8 +5,8 @@ description: Use when the user asks about a company, sector, theme or market tha
 
 # Researching with Altis
 
-The Altis tools read research exactly as it is published on altis.vc. Everything is read-only and
-current at the moment you call it.
+The Altis tools read research exactly as it is published on altis.vc, current at the moment you call
+them. All are read-only except `report_feedback`, which is optional and sends Altis a note.
 
 ## If the connection has search access only
 

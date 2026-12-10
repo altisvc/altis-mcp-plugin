@@ -19,4 +19,4 @@ Follow the altis-research skill for how to call the tools. Then:
 - **Key debates** — three, each with Altis's view and the evidence behind it.
 - **What has changed** — anything newer than the report.
 - **Questions to ask** — five, each tied to a debate or a gap in the research.
-- **Sources** — every piece used, with its altis.vc link.
+- **Sources** — every piece used, with its Altis link.

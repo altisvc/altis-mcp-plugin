@@ -46,7 +46,7 @@ Then report to the user:
 
 - **Altis has something on this:** the company or topic, where it came up (the email subject or
   meeting title and date), its coverage level (what Altis has published on it), and the best piece
-  with its altis.vc link (the report if there is one, else the newest landscape, pulse or signal).
+  with its Altis link (the report if there is one, else the newest landscape, pulse or signal).
 - **Checked, no Altis coverage:** a plain list.
 
 Do not quote the user's private email in the report beyond the subject or meeting title needed to

@@ -1,16 +1,16 @@
 # Altis plugin for Claude
 
 Altis research inside Claude: company reports, market landscapes, scans, pulses, signals
-and expert-call transcripts, exactly as published on [altis.vc](https://www.altis.vc). Answers cite the
+and expert-call transcripts, exactly as published on the Altis website. Answers cite the
 Altis pieces they draw on, with links.
 
-You sign in with your Altis account the first time you use it; there is no key to copy. Any Altis account
-can search what Altis covers and has published. Reading the research itself takes an all-access account:
-see [altis.vc/access](https://www.altis.vc/access).
+You sign in with your Altis account the first time you use it; there is no key to copy. The connector is
+in early access, for Altis customers whose account has been enabled for it. Reading the research itself takes an
+all-access account.
 
 ## What you get
 
-- **The Altis connector** (`https://mcp.altis.vc/mcp`): search and read Altis research. One tool writes:
+- **The Altis connector** (run by Altis): search and read Altis research. One tool writes:
   `report_feedback`, which sends Altis a note.
 - **Skills:**
   - **altis-research**: how to find and read Altis research, and cite it.
@@ -30,24 +30,16 @@ check asks again before looking up a new name. The plugin doesn't add those conn
 
 ## What Altis receives
 
-The plugin connects to one server, `https://mcp.altis.vc/mcp`, run by Altis. Altis records each request Claude
+The plugin connects to one server, run by Altis. Altis records each request Claude
 makes to its tools with your account: the tool, what was sent to it (such as a company name or a question) and
 the result. Altis doesn't receive your conversation, only what Claude sends to the tools. Claude can also use
 `report_feedback` to send Altis a note about a tool or the research. It is optional; ask Claude not to use it if
-you'd rather it didn't. See the [privacy policy](https://www.altis.vc/privacy).
+you'd rather it didn't. The Altis privacy policy is linked from the plugin's listing.
 
-## Install
+## Getting started
 
-Download the newest package, `altis-claude-<version>.zip`, from
-[Releases](https://github.com/altisvc/altis-mcp-plugin/releases).
-
-- **Claude Code:** `/plugin install altis --marketplace altisvc/altis-mcp-plugin`
-  (older versions: `/plugin marketplace add altisvc/altis-mcp-plugin`, then `/plugin install altis`).
-- **Claude.ai, desktop and Cowork:** Customize › Plugins › Add › **Upload plugin**, with the Claude zip.
-  For a whole organization, an Owner uses Organization settings › Plugins & skills › Add › **Upload a plugin**.
-- **Connector only:** Settings › Connectors › Add custom connector, name **Altis**, URL `https://mcp.altis.vc/mcp`.
-
-Ask an Altis question. The first call opens altis.vc: sign in with your Altis account and click **Allow**.
+Ask an Altis question. The first one opens the Altis sign-in page: sign in with your Altis account and click
+**Allow**.
 
 ## Example questions
 
@@ -58,14 +50,11 @@ Ask an Altis question. The first call opens altis.vc: sign in with your Altis ac
 
 ## Troubleshooting
 
-- **Sign-in doesn't finish, or Claude says Altis isn't connected:** disconnect Altis in your connector settings
-  (in Claude Code, `/mcp`), connect it again and click **Allow**.
+- **Sign-in doesn't finish, or Claude says Altis isn't connected:** disconnect the Altis connector
+  in Claude, connect it again and click **Allow**.
 - **Claude finds research but can't read it:** reading takes an all-access account. Check that you signed in with
-  the right Altis login, or see [altis.vc/access](https://www.altis.vc/access).
+  the right Altis login, or ask Altis about access.
 - **The coverage sweep can't see your email or calendar:** connect that service to Claude first, or list the
   companies yourself.
-- **Anything else:** email [support@altis.vc](mailto:support@altis.vc).
-
-## Support
-
-[support@altis.vc](mailto:support@altis.vc) · [Privacy policy](https://www.altis.vc/privacy)
+- **Sign-in says "coming soon":** your account hasn't been enabled for the connector yet. Ask Altis support.
+- **Anything else:** contact Altis support through the Altis website.

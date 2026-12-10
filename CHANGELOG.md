@@ -3,6 +3,12 @@
 What changed for people using the Altis plugin in Claude or ChatGPT. Each version is a
 [release](https://github.com/altisvc/altis-mcp-plugin/releases) with both packages attached.
 
+## 0.1.11 — 2026-12-10
+
+- The install steps for Claude are now in the repository's main README.
+- The READMEs say who can connect: the connector is in early access, for Altis accounts enabled for it.
+- The skills describe access as the tools do: reading the research takes an all-access account.
+
 ## 0.1.10 — 2026-12-10
 
 - **altis-coverage-sweep** now shows you the companies, sectors and topics it found and looks up only the

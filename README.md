@@ -4,14 +4,30 @@ Altis research inside Claude and ChatGPT: company reports, market landscapes, sc
 and expert-call transcripts, exactly as published on [altis.vc](https://www.altis.vc). Answers cite the
 Altis pieces they draw on, with links.
 
-You sign in with your Altis account the first time you use it; there is no key to copy. Any Altis account
-can search what Altis covers and has published. Reading the research itself takes an all-access account:
-see [altis.vc/access](https://www.altis.vc/access).
+You sign in with your Altis account the first time you use it; there is no key to copy. The connector is
+in early access, for Altis customers whose account has been enabled for it. Reading the research itself takes an
+all-access account: see [altis.vc/access](https://www.altis.vc/access).
 
 ## Install
 
-- **Claude:** see [`claude/`](claude/README.md).
-- **ChatGPT:** see [`chatgpt/`](chatgpt/README.md).
+### Claude
+
+Download the newest package, `altis-claude-<version>.zip`, from
+[Releases](https://github.com/altisvc/altis-mcp-plugin/releases).
+
+- **Claude Code:** `/plugin install altis --marketplace altisvc/altis-mcp-plugin`
+  (older versions: `/plugin marketplace add altisvc/altis-mcp-plugin`, then `/plugin install altis`).
+- **Claude.ai, desktop and Cowork:** Customize › Plugins › Add › **Upload plugin**, with the Claude zip.
+  For a whole organization, an Owner uses Organization settings › Plugins & skills › Add › **Upload a plugin**.
+- **Connector only:** Settings › Connectors › Add custom connector, name **Altis**, URL `https://mcp.altis.vc/mcp`.
+
+Ask an Altis question. The first call opens altis.vc: sign in with your Altis account and click **Allow**.
+
+What it does and what Altis receives: [`claude/`](claude/README.md).
+
+### ChatGPT
+
+See [`chatgpt/`](chatgpt/README.md).
 
 ## Support
 

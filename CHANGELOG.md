@@ -3,6 +3,10 @@
 What changed for people using the Altis plugin in Claude or ChatGPT. Each version is a
 [release](https://github.com/altisvc/altis-mcp-plugin/releases) with both packages attached.
 
+## 0.1.12 — 2026-12-10
+
+- The Claude plugin's listing shows the Altis logo.
+
 ## 0.1.11 — 2026-12-10
 
 - The install steps for Claude are now in the repository's main README.

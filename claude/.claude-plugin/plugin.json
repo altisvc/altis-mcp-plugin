@@ -1,7 +1,7 @@
 {
   "name": "altis",
   "description": "Altis research in Claude. Connects the Altis MCP (sign in with your Altis account) and adds skills for researching companies and sectors with it, plus /altis:brief.",
-  "version": "0.1.11",
+  "version": "0.1.12",
   "author": {
     "name": "Altis",
     "url": "https://www.altis.vc"
@@ -16,5 +16,6 @@
   ],
   "homepage": "https://www.altis.vc",
   "license": "MIT",
-  "privacyPolicyUrl": "https://www.altis.vc/privacy"
+  "privacyPolicyUrl": "https://www.altis.vc/privacy",
+  "icon": "./.claude-plugin/icon.png"
 }
